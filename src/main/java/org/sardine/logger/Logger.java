@@ -2,6 +2,8 @@ package org.sardine.logger;
 
 import org.sardine.logger.constant.LogLevel;
 import org.sardine.logger.util.NanoTimeFormatter;
+import org.sardine.logger.util.appender.ConsoleAppender;
+import org.sardine.logger.util.appender.IAppender;
 
 import java.io.PrintStream;
 import java.util.logging.LogRecord;
@@ -17,31 +19,39 @@ public class Logger {
 
     private LogLevel logLevel;
 
+    private IAppender appender;
+
 
     public Logger (LogLevel logLevel){
         this.logLevel = logLevel;
+        this.appender = new ConsoleAppender();
+    }
+
+    public Logger (LogLevel logLevel, IAppender appender){
+        this.logLevel = logLevel;
+        this.appender = appender;
     }
 
     public void info(String str){
         if(this.logLevel.getVal()<=LogLevel.INFO.getVal())
-            System.out.println(new LogRecord(LogLevel.INFO,str));
+            appender.append(new LogRecord(LogLevel.INFO,str));
     }
 
     public void debug(String str){
         if(this.logLevel.getVal()<=LogLevel.DEBUG.getVal())
-            System.out.println(new LogRecord(LogLevel.DEBUG,str));
+            appender.append(new LogRecord(LogLevel.DEBUG,str));
     }
     public void warn(String str){
         if(this.logLevel.getVal()<=LogLevel.WARN.getVal())
-            System.out.println(new LogRecord(LogLevel.WARN,str));
+            appender.append(new LogRecord(LogLevel.WARN,str));
     }
     public void trace(String str){
         if(this.logLevel.getVal()<=LogLevel.TRACE.getVal())
-            System.out.println(new LogRecord(LogLevel.TRACE,str));
+            appender.append(new LogRecord(LogLevel.TRACE,str));
     }
     public void error(String str){
         if(this.logLevel.getVal()<=LogLevel.ERROR.getVal())
-            System.out.println(new LogRecord(LogLevel.ERROR,str));
+            appender.append(new LogRecord(LogLevel.ERROR,str));
     }
 
 
