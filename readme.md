@@ -1,4 +1,4 @@
-# logger — a Java logging framework built from scratch
+# Sardine — a Java logging framework built from scratch
 
 A production-grade logging library built from scratch as an in-depth learning project.
 No Log4j. No Logback. No SLF4J under the hood — just Java, from the ground up.
