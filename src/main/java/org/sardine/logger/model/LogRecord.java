@@ -5,11 +5,9 @@ import org.sardine.logger.constant.LogLevel;
 import org.sardine.logger.util.NanoTimeFormatter;
 
 public class LogRecord{
-    private int lineNumber;
     private String threadName;
     private LogLevel logLevel;
     private String message;
-    private String className;
     private long logTime;
 
     public LogRecord(LogLevel logLevel, String message){

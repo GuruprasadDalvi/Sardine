@@ -7,12 +7,12 @@ public enum LogLevel {
     INFO(2, "INFO"),
     WARN(3, "WARN"),
     ERROR(4, "ERROR"),
-    FETAL(5, "FETAL");
+    FATAL(5, "FATAL");
 
     private final int val;
     private final String prefix;
 
-    private LogLevel(int val, String prefix){
+    LogLevel(int val, String prefix){
         this.val = val;
         this.prefix = prefix;
     }

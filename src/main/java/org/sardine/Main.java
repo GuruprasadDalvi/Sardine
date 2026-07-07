@@ -18,6 +18,7 @@ public class Main {
         logger.warn("This is warn");
         logger.trace("This is trace");
         logger.error("This is error");
+        logger.fatal("This is fatal");
 
         long end = System.nanoTime();
         System.out.println("Total Time "+(end-start)/1000000+"ms");

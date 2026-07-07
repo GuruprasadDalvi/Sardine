@@ -1,6 +1,5 @@
 package org.sardine.logger.util.appender;
 
-import java.io.OutputStream;
 import java.io.PrintStream;
 
 public class ConsoleAppender implements IAppender{

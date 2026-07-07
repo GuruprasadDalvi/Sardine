@@ -45,6 +45,11 @@ public class Logger {
             appender.append(new LogRecord(LogLevel.ERROR,str));
     }
 
+    public void fatal(String str){
+        if(this.logLevel.getVal()<=LogLevel.FATAL.getVal())
+            appender.append(new LogRecord(LogLevel.FATAL,str));
+    }
+
 
 
 }
