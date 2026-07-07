@@ -2,16 +2,20 @@ package org.sardine;
 
 import org.sardine.logger.Logger;
 import org.sardine.logger.constant.LogLevel;
+import org.sardine.logger.util.appender.FileAppender;
+
+import java.io.IOException;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
         // to see how IntelliJ IDEA suggests fixing it.
 
         long start = System.nanoTime();
-        Logger logger = new Logger(LogLevel.INFO);
+        FileAppender fileAppender = new FileAppender();
+        Logger logger = new Logger(LogLevel.INFO, fileAppender);
 
         logger.debug("This is debug");
         logger.info("This is info");
@@ -21,6 +25,7 @@ public class Main {
         logger.fatal("This is fatal");
 
         long end = System.nanoTime();
+        fileAppender.close();
         System.out.println("Total Time "+(end-start)/1000000+"ms");
     }
 }
