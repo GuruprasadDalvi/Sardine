@@ -1,8 +1,4 @@
-[main] 2026-07-07 11:21:12.433 INFO   This is info
-[main] 2026-07-07 11:21:12.456 WARN   This is warn
-[main] 2026-07-07 11:21:12.456 ERROR  This is error
-[main] 2026-07-07 11:21:12.456 FATAL  This is fatal
-[main] 2026-07-07 11:21:23.012 INFO   This is info
-[main] 2026-07-07 11:21:23.054 WARN   This is warn
-[main] 2026-07-07 11:21:23.054 ERROR  This is error
-[main] 2026-07-07 11:21:23.055 FATAL  This is fatal
+{"timestamp":"2026-07-12 20:54:37.762","level":"INFO","message":"This is info","thread":"main"}
+{"timestamp":"2026-07-12 20:54:37.784","level":"WARN","message":"This is warn","thread":"main"}
+{"timestamp":"2026-07-12 20:54:37.784","level":"ERROR","message":"This is error","thread":"main"}
+{"timestamp":"2026-07-12 20:54:37.784","level":"FATAL","message":"This is fatal","thread":"main"}

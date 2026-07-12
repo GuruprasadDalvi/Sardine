@@ -3,6 +3,7 @@ package org.sardine;
 import org.sardine.logger.Logger;
 import org.sardine.logger.constant.LogLevel;
 import org.sardine.logger.util.appender.FileAppender;
+import org.sardine.logger.util.formatter.JsonFormatter;
 
 import java.io.IOException;
 
@@ -15,7 +16,8 @@ public class Main {
 
         long start = System.nanoTime();
         FileAppender fileAppender = new FileAppender();
-        Logger logger = new Logger(LogLevel.INFO, fileAppender);
+        JsonFormatter jsonFormatter = new JsonFormatter();
+        Logger logger = new Logger(LogLevel.INFO, fileAppender, jsonFormatter);
 
         logger.debug("This is debug");
         logger.info("This is info");
