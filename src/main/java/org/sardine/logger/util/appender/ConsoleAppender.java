@@ -1,5 +1,7 @@
 package org.sardine.logger.util.appender;
 
+import org.sardine.logger.model.LogRecord;
+
 import java.io.PrintStream;
 
 public class ConsoleAppender implements IAppender{
@@ -10,7 +12,7 @@ public class ConsoleAppender implements IAppender{
     }
 
     @Override
-    public void append(Object data) {
-        printStream.println(data.toString());
+    public void append(String data, LogRecord record) {
+        printStream.println(data);
     }
 }

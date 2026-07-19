@@ -1,5 +1,7 @@
 package org.sardine.logger.util.appender;
 
+import org.sardine.logger.model.LogRecord;
+
 import java.io.BufferedWriter;
 import java.io.Closeable;
 import java.io.FileWriter;
@@ -27,9 +29,9 @@ public class FileAppender implements IAppender, Closeable {
 
 
     @Override
-    public void append(Object data) {
+    public void append(String data, LogRecord record) {
         try{
-            writer.write(data.toString());
+            writer.write(data);
             writer.newLine();
             writer.flush();
         }

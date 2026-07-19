@@ -2,7 +2,10 @@ package org.sardine;
 
 import org.sardine.logger.Logger;
 import org.sardine.logger.constant.LogLevel;
+import org.sardine.logger.util.appender.ConsoleAppender;
+import org.sardine.logger.util.appender.ConsoleColorAppender;
 import org.sardine.logger.util.appender.FileAppender;
+import org.sardine.logger.util.formatter.DefaultFormatter;
 import org.sardine.logger.util.formatter.JsonFormatter;
 
 import java.io.IOException;
@@ -15,9 +18,9 @@ public class Main {
         // to see how IntelliJ IDEA suggests fixing it.
 
         long start = System.nanoTime();
-        FileAppender fileAppender = new FileAppender();
-        JsonFormatter jsonFormatter = new JsonFormatter();
-        Logger logger = new Logger(LogLevel.INFO, fileAppender, jsonFormatter);
+        ConsoleColorAppender appender = new ConsoleColorAppender();
+        JsonFormatter formatter = new JsonFormatter();
+        Logger logger = new Logger(LogLevel.INFO, appender, formatter);
 
         logger.debug("This is debug");
         logger.info("This is info");
@@ -27,7 +30,7 @@ public class Main {
         logger.fatal("This is fatal");
 
         long end = System.nanoTime();
-        fileAppender.close();
+        //appender.close();
         System.out.println("Total Time "+(end-start)/1000000+"ms");
     }
 }

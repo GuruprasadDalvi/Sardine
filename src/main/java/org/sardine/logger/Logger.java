@@ -11,57 +11,40 @@ import org.sardine.logger.util.formatter.IFormatter;
 public class Logger {
 
     private final LogLevel logLevel;
-
     private final IAppender appender;
-
     private final IFormatter formatter;
 
-
-    public Logger (LogLevel logLevel){
+    public Logger(LogLevel logLevel) {
         this.logLevel = logLevel;
         this.appender = new ConsoleAppender();
         this.formatter = new DefaultFormatter();
     }
 
-    public Logger (LogLevel logLevel, IAppender appender){
+    public Logger(LogLevel logLevel, IAppender appender) {
         this.logLevel = logLevel;
         this.appender = appender;
         this.formatter = new DefaultFormatter();
     }
 
-    public Logger (LogLevel logLevel, IAppender appender, IFormatter formatter){
+    public Logger(LogLevel logLevel, IAppender appender, IFormatter formatter) {
         this.logLevel = logLevel;
         this.appender = appender;
         this.formatter = formatter;
     }
 
-    public void info(String str){
-        if(this.logLevel.getVal()<=LogLevel.INFO.getVal())
-            appender.append(formatter.format(new LogRecord(LogLevel.INFO,str)));
-    }
 
-    public void debug(String str){
-        if(this.logLevel.getVal()<=LogLevel.DEBUG.getVal())
-            appender.append(formatter.format(new LogRecord(LogLevel.DEBUG,str)));
-    }
-    public void warn(String str){
-        if(this.logLevel.getVal()<=LogLevel.WARN.getVal())
-            appender.append(formatter.format(new LogRecord(LogLevel.WARN,str)));
-    }
-    public void trace(String str){
-        if(this.logLevel.getVal()<=LogLevel.TRACE.getVal())
-            appender.append(formatter.format(new LogRecord(LogLevel.TRACE,str)));
-    }
-    public void error(String str){
-        if(this.logLevel.getVal()<=LogLevel.ERROR.getVal())
-            appender.append(formatter.format(new LogRecord(LogLevel.ERROR,str)));
-    }
-
-    public void fatal(String str){
-        if(this.logLevel.getVal()<=LogLevel.FATAL.getVal())
-            appender.append(formatter.format(new LogRecord(LogLevel.FATAL,str)));
+    public void log(LogLevel level, String message) {
+        if (this.logLevel.getVal() <= level.getVal()) {
+            LogRecord record = new LogRecord(level, message);
+            appender.append(formatter.format(record), record);
+        }
     }
 
 
-
+    public void trace(String message) { log(LogLevel.TRACE, message); }
+    public void debug(String message) { log(LogLevel.DEBUG, message); }
+    public void info(String message)  { log(LogLevel.INFO,  message); }
+    public void warn(String message)  { log(LogLevel.WARN,  message); }
+    public void error(String message) { log(LogLevel.ERROR, message); }
+    public void fatal(String message) { log(LogLevel.FATAL, message); }
 }
